@@ -1,573 +1,274 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مطعم Mimo · Mimo</title>
+<meta name="description" content="منيو مطعم MIMO: مشويات على الفحم، شاورما سورية، وأكلات شعبية، بأسعار وطلب على الواتساب.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مطعم MIMO - القائمة الرسمية</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font (Cairo) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #0d0d0d;
-            color: #f3f4f6;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #111827;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ef4444;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #dc2626;
-        }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-red-500 selection:text-white">
+<body>
+<header><h1>مطعم MIMO</h1><span class="en">MIMO RESTAURANT</span></header>
+<p class="lead">أصل المشويات على الفحم والحطب، الشاورما السورية، والأكلات الشعبية المصرية المسبكة. اختار وجبتك وأطلبها على الواتساب على طول.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-800 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
-            
-            <!-- Logo & WhatsApp Mobile Button -->
-            <div class="w-full md:w-auto flex items-center justify-between">
-                <a href="#" class="flex items-center gap-2 group">
-                    <span class="text-3xl font-extrabold tracking-wider text-red-500 group-hover:text-red-400 transition-colors">MIMO</span>
-                    <span class="text-xs bg-red-950/80 text-red-400 border border-red-800/50 px-2 py-0.5 rounded-full font-semibold">RESTAURANT</span>
-                </a>
-                
-                <!-- WhatsApp Mobile Top Call -->
-                <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أستفسر%20عن%20منيو%20مطعم%20MIMO" 
-                   target="_blank" 
-                   class="md:hidden inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-full transition-all duration-200">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>تواصل</span>
-                </a>
-            </div>
+<section class="panel" style="position:sticky;top:0;z-index:6;backdrop-filter:blur(8px);background:rgba(20,20,25,.92)">
+  <div style="display:flex;gap:8px;align-items:center">
+    <input id="searchInput" type="text" placeholder="دوّر على وجبة… مشويات، حواوشي، كريب" autocomplete="off" style="flex:1">
+    <button id="clearSearch" style="display:none">✕</button>
+  </div>
+  <div id="searchStats" style="font-size:.74rem;color:var(--dim);margin-top:8px;display:none">
+    نتائج البحث عن: <b id="searchQueryText" style="color:var(--ac)"></b> · <span id="resultsCount"></span>
+  </div>
+  <div class="row" id="chips" style="margin-top:10px"></div>
+</section>
 
-            <!-- Interactive Search Bar -->
-            <div class="w-full md:max-w-md relative">
-                <div class="relative flex items-center">
-                    <input type="text" 
-                           id="searchInput" 
-                           onkeyup="filterMenu()" 
-                           placeholder="ابحث عن وجبة أو مكوّن (مثال: كفتة، شاورما، بامية)..." 
-                           class="w-full bg-neutral-900 text-neutral-100 text-sm pl-4 pr-10 py-2.5 rounded-xl border border-neutral-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all duration-200 placeholder-neutral-500">
-                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 text-neutral-500 text-sm"></i>
-                    <button id="clearSearch" onclick="resetSearch()" class="hidden absolute left-3 text-neutral-500 hover:text-neutral-300 text-sm">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
+<section id="noResults" style="display:none" class="panel">
+  <p style="margin:0 0 10px;color:#cfd6dd;font-size:.86rem">مفيش أي وجبة مطابقة لبحثك. جرّب كلمة زي (مشويات، حواوشي، كريب).</p>
+  <button id="showAll">عرض كل المنيو</button>
+</section>
 
-            <!-- WhatsApp Button Desktop -->
-            <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أستفسر%20عن%20منيو%20مطعم%20MIMO" 
-               target="_blank" 
-               class="hidden md:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 shadow-lg shadow-emerald-950/30">
-                <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span>تواصل واتساب</span>
-            </a>
-        </div>
-    </header>
+<div id="menu"></div>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-b from-neutral-900 to-neutral-950 py-12 md:py-16 border-b border-neutral-800/60 overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
-            <span class="inline-block px-3 py-1 bg-red-500/10 border border-red-500/20 text-red-400 text-xs md:text-sm font-semibold rounded-full mb-3">
-                🔥 طعم حقيقي على أصوله
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-                قائمة طعام مطعم <span class="text-red-500 underline decoration-red-500/40 underline-offset-8">MIMO</span>
-            </h1>
-            <p class="text-neutral-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                أصل المشويات العبقرية على الفحم والحطب، الشاورما السورية، والأكلات الشعبية المصرية المسبكة! أطلب وجبتك الآن وتوصلك مباشرة على الواتساب.
-            </p>
-        </div>
-    </section>
+<section class="panel">
+  <div class="phead"><h2>عن المطعم</h2><span class="line"></span><span class="idx">02</span></div>
+  <p style="font-size:.84rem;color:#cfd6dd;line-height:1.9;margin:0">
+    مطعم MIMO بيقدّم المشويات على الفحم والحطب، الشاورما السورية، والأكلات الشعبية المصرية المسبكة.
+    كل المشويات بتنزل مع عيش تازة وسلطة خضراء وطحينة وبابا غنوج، والحلو بيتعمل في نفس اليوم.
+    الطلب بيتم على الواتساب مباشرة، وبتستلم الأوردر ساخن على العنوان اللي تكتبه.
+  </p>
+</section>
 
-    <!-- Main Content Menu -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+<section class="panel">
+  <div class="phead"><h2>الطلب والتوصيل</h2><span class="line"></span><span class="idx">03</span></div>
+  <div class="steps">
+    <div class="step"><b>١</b><span>اختار الوجبات من المنيو ودوس «أضف»، والسلة بتجمعلك الإجمالي.</span></div>
+    <div class="step"><b>٢</b><span>دوس «اطلب على واتساب»، الرسالة بتتجهز لوحدها فيها طلبك والإجمالي.</span></div>
+    <div class="step"><b>٣</b><span>ابعت العنوان في نفس الرسالة، والمطعم يأكدلك وقت التوصيل.</span></div>
+  </div>
+  <p style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:12px 0 0">
+    التوصيل داخل العبور والمناطق المجاورة، والحد الأدنى للأوردر ١٠٠ جنيه. الدفع كاش عند الاستلام أو فودافون كاش.
+    الأوردرات الكبيرة (أكتر من ١٠ أفراد) تُطلب قبلها بيوم.
+  </p>
+</section>
 
-        <!-- Search Results Count Counter -->
-        <div id="searchStats" class="hidden mb-6 text-sm text-neutral-400 bg-neutral-900/80 px-4 py-2.5 rounded-lg border border-neutral-800 flex justify-between items-center">
-            <span>نتائج البحث عن: <strong id="searchQueryText" class="text-red-400"></strong></span>
-            <span id="resultsCount" class="font-bold text-neutral-200"></span>
-        </div>
+<section class="panel">
+  <div class="phead"><h2>أسئلة متكررة</h2><span class="line"></span><span class="idx">04</span></div>
+  <div id="faq"></div>
+</section>
 
-        <!-- No Results Fallback -->
-        <div id="noResults" class="hidden text-center py-16 bg-neutral-900/40 rounded-2xl border border-neutral-800/80 my-8">
-            <div class="w-16 h-16 bg-neutral-800 text-neutral-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-solid fa-utensils"></i>
-            </div>
-            <h3 class="text-lg font-bold text-neutral-200 mb-1">لم نجد أي وجبة تطابق بحثك</h3>
-            <p class="text-neutral-400 text-sm mb-4">جرب البحث باستخدام كلمات أخرى مثل (مشويات، حواوشي، كريب)</p>
-            <button onclick="resetSearch()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors">
-                عرض كل المنيو
-            </button>
-        </div>
+<div id="tray">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="font-size:.82rem"><b id="trayCount">٠</b> <span style="color:var(--dim);font-size:.76rem">وجبة في السلة</span></div>
+    <div style="font-size:.82rem"><span style="color:var(--dim);font-size:.76rem">الإجمالي</span> <b id="trayTotal">٠</b> <span style="color:var(--dim);font-size:.76rem">ج.م</span></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a id="trayOrder" href="#" target="_blank" rel="noopener" style="flex:1"><button class="pri" style="width:100%">اطلب على واتساب</button></a>
+    <button id="trayClear" style="font-size:.74rem">مسح</button>
+  </div>
 
-        <!-- 1. المشويات -->
-        <section class="menu-category mb-12">
-            <div class="flex items-center gap-3 mb-3 border-b border-red-500/30 pb-3">
-                <span class="text-2xl">🥩</span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-extrabold text-white">المشويات العبقرية <span class="text-red-500 text-sm font-normal">(على الفحم الحطب)</span></h2>
-                    <p class="text-xs text-neutral-400 mt-0.5">كل المشويات بتنزل مع عيش تازة، سلطة خضراء، طحينة، وسلطة بابا غنوج.</p>
-                </div>
-            </div>
+<style>
+footer{padding-bottom:44px}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(18,18,22,.97);border-top:1px solid var(--ln);padding:10px 14px 14px;max-width:1080px;margin:0 auto}
+#tray button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+body{padding-bottom:132px}
+.cat{margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.cat h2{font-size:1rem;margin:0;font-weight:800}
+.cat .line{flex:1;height:1px;background:var(--ln)}
+.cat .idx{color:var(--dim);font-size:.7rem}
+.dish{display:flex;justify-content:space-between;gap:12px;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:8px}
+.dish .txt{flex:1;min-width:0}
+.dish h3{font-size:.92rem;margin:0 0 4px;font-weight:800}
+.dish p{margin:0;font-size:.78rem;color:#b9c2cc;line-height:1.8}
+.dish .price{font-weight:900;font-size:.95rem;color:var(--ac);white-space:nowrap}
+.dish .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.dish .acts button{font-size:.74rem;padding:5px 11px}
+.dish .acts a{font-size:.72rem;color:var(--dim);text-decoration:none;border-bottom:1px dashed var(--ln)}
+.chips button.on{background:rgba(255,71,87,.14);border-color:var(--ac)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{display:flex;gap:9px;align-items:flex-start;background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px}
+.step b{color:var(--ac)}
+.step span{font-size:.77rem;color:#cfd6dd;line-height:1.7}
+.qa{border-bottom:1px solid var(--ln);padding:9px 0}
+.qa b{font-size:.84rem;display:block;margin-bottom:3px}
+.qa span{font-size:.78rem;color:#b9c2cc;line-height:1.8}
+</style>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-4">
-                <!-- Card 1 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">مكس مشويات الكينج</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">320 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">سيخ كفتة، سيخ شيش طاووق، قطعة ريش، ¼ فرخة مشوية.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(مكس%20مشويات%20الكينج)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
+<footer><span>Mimo · MIMO RESTAURANT</span><span>Mimo-Restaurant · batch-root</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
 
-                <!-- Card 2 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">كفتة ضاني على طريقة الحاتي</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">180 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">أصابع كفتة متبلة بالخلطة السرية.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(كفتة%20ضاني%20على%20طريقة%20الحاتي)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
+var WA='https://wa.me/201022734368?text=';
+var MENU=[
+ {c:'المشويات العبقرية (على الفحم والحطب)',items:[
+  ['مكس مشويات الكينج',320,'سيخ كفتة، سيخ شيش طاووق، قطعة ريش، ¼ فرخة مشوية.'],
+  ['كفتة ضاني على طريقة الحاتي',180,'أصابع كفتة متبلة بالخلطة السرية.'],
+  ['شيش طاووق سوري أصلي',160,'مكعبات فراخ متبلة بالثوم والزبادي وعليها صوص الثومية الخرافي.'],
+  ['طرب مشوي على الفحم',210,'لحمة ملفوفة في منديل ضاني طرية ودايبة.']]},
+ {c:'السندوتشات السريعة',items:[
+  ['شاورما دجاج سوري (صاج أو كيزر)',75,'فراخ شاورما مع الثومية والبطاطس والمخلل المقرمش.'],
+  ['شاورما لحم سوري',85,'لحمة مظبوطة مع الطحينة والبقدونس والبصل والسماق.'],
+  ['حواوشي إسكندراني بالجبنة',90,'لحم مفروم بلدي متبل في عجينة طازجة في الفرن.'],
+  ['طاسة كبدة إسكندراني',70,'كبدة بلدي بالفلفل الحار والثوم والكمون والعيش البلدي الساخن.']]},
+ {c:'الأكلات الشعبية المصرية',items:[
+  ['كشري ملكي',65,'الرز، المكرونة، العدس الأسود، البصل المقرمش، الدقة الحارة، والصلصة.'],
+  ['طاجن بامية باللحمة البلدي',150,'في الفرن الفخار مع طشة الثوم والكزبرة.'],
+  ['ملوخية بالفراخ البلدية',130,'ملوخية طازجة مفروكة بالطشة الصح وراكبة مع أرز شعري.'],
+  ['فتة عجل بالخل والثوم',140,'أرز محمر، عيش مقرمش، شوربة سمينة، وخلطة صلصة بالخل والثوم.'],
+  ['فتة شاورما سورية (دجاج أو لحم)',120,'طبقات الرز البسمتي، العيش المحمص، الشاورما، وصوص الثومية والرمان.']]},
+ {c:'المقبلات والشوربات',items:[
+  ['سلطة تبولة شامية',45,'برغل دقيق، بقدونس مفروم، طماطم، نعناع، زيت زيتون وليمون.'],
+  ['حمص الشام (الحلاب)',40,'حمص ناعم مع زيت الزيتون والكمون.'],
+  ['شوربة لسان عصفور',30,'بالشوربة السمينة والليمون.']]},
+ {c:'الحلويات',items:[
+  ['أم علي بالمكسرات والقشطة',60,'ساخنة وغرقانة في الحليب واللبن.'],
+  ['كنافة نابلسية بالجبنة',70,'مقرمشة من بره وسايحة وجبنتها تمط من جوه.']]}
+];
+var FAQ=[
+ ['بتوصلوا فين؟','العبور والمناطق المجاورة، والتوصيل بياخد من ٣٠ لـ ٥٠ دقيقة حسب الطلب.'],
+ ['الحد الأدنى للأوردر كام؟','١٠٠ جنيه، ورسوم التوصيل ١٥ جنيه.'],
+ ['بتقبلوا دفع إيه؟','كاش عند الاستلام أو فودافون كاش على نفس الرقم.'],
+ ['ينفع أعدل الأوردر؟','ابعت على نفس رقم الواتس قبل ما الأوردر يطلع من المطبخ.']
+];
+var ARD='٠١٢٣٤٥٦٧٨٩';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var cart={}, cur='الكل', q='';
+var $=function(s){return document.querySelector(s)};
+function items(){var out=[];MENU.forEach(function(g){g.items.forEach(function(it){out.push({n:it[0],p:it[1],d:it[2],c:g.c})})});return out}
+function all(){return items()}
+function match(it){
+  if(cur!=='الكل' && it.c!==cur) return false;
+  if(!q) return true;
+  var s=(it.n+' '+it.d+' '+it.c).toLowerCase();
+  return s.indexOf(q.toLowerCase())>=0;
+}
+function render(){
+  var list=all().filter(match);
+  var box=$('#menu');
+  if(!list.length){ box.innerHTML=''; $('#noResults').style.display='block'; }
+  else {
+    $('#noResults').style.display='none';
+    var byCat={};
+    list.forEach(function(it){ (byCat[it.c]=byCat[it.c]||[]).push(it) });
+    var html='', n=0;
+    Object.keys(byCat).forEach(function(c){
+      n++;
+      html+='<div class="cat"><span class="idx">'+ar(n).padStart(2,'٠')+'</span><h2>'+c+'</h2><div class="line"></div></div>';
+      byCat[c].forEach(function(it){
+        var msg=encodeURIComponent('السلام عليكم، حابب أطلب ('+it.n+') بـ '+it.p+' ج.م من مطعم MIMO');
+        html+='<div class="dish"><div class="txt"><h3>'+it.n+'</h3><p>'+it.d+'</p></div>'
+          +'<div class="acts"><span class="price">'+ar(it.p)+' ج.م</span>'
+          +'<button data-add="'+it.n+'">أضف</button>'
+          +'<a href="'+WA+msg+'" target="_blank" rel="noopener">اطلب واتساب</a></div></div>';
+      });
+    });
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-add]'),function(b){
+      b.onclick=function(){ add(b.getAttribute('data-add')); };
+    });
+  }
+  var st=$('#searchStats');
+  if(q){ st.style.display='block'; $('#searchQueryText').textContent=q; $('#resultsCount').textContent=ar(list.length)+' وجبة'; }
+  else { st.style.display='none'; }
+  $('#clearSearch').style.display=q?'block':'none';
+  var chips=$('#chips'); chips.innerHTML='';
+  ['الكل'].concat(MENU.map(function(g){return g.c})).forEach(function(c){
+    var b=document.createElement('button');
+    b.textContent=c==='الكل'?'كل المنيو':c.split(' ')[0];
+    b.className=(c===cur?'on':'');
+    b.onclick=function(){ cur=c; render(); if(window.MIMO_SFX) MIMO_SFX.beep(500,.05,'sine'); };
+    chips.appendChild(b);
+  });
+  tray();
+  window.__probe={shown:list.length,dishes:all().length,cats:MENU.length,cart:Object.keys(cart).length};
+  window.__ok=1;
+}
+function add(n){
+  cart[n]=(cart[n]||0)+1;
+  if(window.MIMO_SFX) MIMO_SFX.beep(680,.09,'sine');
+  tray();
+}
+function total(){
+  var t=0; Object.keys(cart).forEach(function(n){ var it=all().filter(function(x){return x.n===n})[0]; if(it) t+=it.p*cart[n]; }); return t;
+}
+function tray(){
+  var count=Object.keys(cart).reduce(function(a,n){return a+cart[n]},0);
+  $('#trayCount').textContent=ar(count);
+  $('#trayTotal').textContent=ar(total());
+  var lines=['السلام عليكم، حابب أطلب من مطعم MIMO:'];
+  Object.keys(cart).forEach(function(n){ lines.push('• '+n+' × '+cart[n]); });
+  if(count) lines.push('الإجمالي: '+total()+' ج.م');
+  $('#trayOrder').href=WA+encodeURIComponent(lines.join('\n'));
+}
+$('#searchInput').addEventListener('input',function(e){ q=e.target.value.trim(); render(); });
+$('#clearSearch').onclick=function(){ q=''; $('#searchInput').value=''; render(); };
+$('#showAll').onclick=function(){ q=''; cur='الكل'; $('#searchInput').value=''; render(); };
+$('#trayClear').onclick=function(){ cart={}; tray(); };
+$('#faq').innerHTML=FAQ.map(function(x){return '<div class="qa"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+render();
 
-                <!-- Card 3 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">شيش طاووق سوري أصلي</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">160 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">مكعبات فراخ متبلة بالثوم والزبادي وعليها صوص الثومية الخرافي.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(شيش%20طاووق%20سوري%20أصلي)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">طرب مشوي على الفحم</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">210 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">لحمة ملفوفة في منديل ضاني طرية ودايبة.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(طرب%20مشوي%20على%20الفحم)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. السندوتشات السريعة -->
-        <section class="menu-category mb-12">
-            <div class="flex items-center gap-3 mb-3 border-b border-red-500/30 pb-3">
-                <span class="text-2xl">🌯</span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-extrabold text-white">السندوتشات السريعة <span class="text-red-500 text-sm font-normal">(ع السريع بس طعم عالي)</span></h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-4">
-                <!-- Card 1 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">شاورما دجاج سوري (صاج أو كيزر)</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">75 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">فراخ شاورما مع الثومية والبطاطس والمخلل المقرمش.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(شاورما%20دجاج%20سوري)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">شاورما لحم سوري</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">85 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">لحمة مظبوطة مع الطحينة والبقدونس والبصل والسماق.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(شاورما%20لحم%20سوري)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">حواوشي إسكندراني بالجبنة</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">90 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">لحم مفروم بلدي متبل في عجينة طازجة في الفرن.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(حواوشي%20إسكندراني%20بالجبنة)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">طاسة كبدة إسكندراني</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">70 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">كبدة بلدي بالفلفل الحار والثوم والكمون والعيش البلدي الساخن.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(طاسة%20كبدة%20إسكندراني)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. الأكلات الشعبية -->
-        <section class="menu-category mb-12">
-            <div class="flex items-center gap-3 mb-3 border-b border-red-500/30 pb-3">
-                <span class="text-2xl">🍲</span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-extrabold text-white">الأكلات الشعبية المصرية الأصيلة</h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-4">
-                <!-- Card 1 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">كشري ملكي</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">65 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">الرز، المكرونة، العدس الأسود، البصل المقرمش، الدقة الحارة، والصلصة على اصولها.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(كشري%20ملكي)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">طاجن بامية باللحمة البلدي</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">150 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">في الفرن الفخار مع طشة الثوم والكزبرة.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(طاجن%20بامية%20باللحمة%20البلدي)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">ملوخية بالفراخ البلدية</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">130 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">ملوخية طازجة مفروكة بالطشة الصح وراكبة مع أرز شعري.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(ملوخية%20بالفراخ%20البلدية)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">فتة عجل بالخل والثوم</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">140 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">أرز محمر، عيش مقرمش، شوربة سمينة، وخلطة صلصة بالخل والثوم.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(فتة%20عجل%20بالخل%20والثوم)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. المقبلات والشوربات -->
-        <section class="menu-category mb-12">
-            <div class="flex items-center gap-3 mb-3 border-b border-red-500/30 pb-3">
-                <span class="text-2xl">🥗</span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-extrabold text-white">المقبلات والشوربات</h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-4">
-                <!-- Card 1 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">فتة شاورما سورية (دجاج أو لحم)</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">120 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">طبقات الرز البسمتي، العيش المحمص، الشاورما، وصوص الثومية والرمان.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(فتة%20شاورما%20سورية)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">سلطة تبولة شامية</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">45 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">برغل دقيق، بقدونس مفروم، طماطم، نعناع، زيت زيتون وليمون.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(سلطة%20تبولة%20شامية)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">حمص الشام (الحلاب)</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">40 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">حمص ناعم مع زيت الزيتون والكمون.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(حمص%20الشام)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">شوربة لسان عصفور</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">30 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">بالشوربة السمينة والليمون.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(شوربة%20لسان%20عصفور)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. الحلويات -->
-        <section class="menu-category mb-12">
-            <div class="flex items-center gap-3 mb-3 border-b border-red-500/30 pb-3">
-                <span class="text-2xl">🍮</span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-extrabold text-white">الحلويات <span class="text-red-500 text-sm font-normal">(مسك الختام)</span></h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-4">
-                <!-- Card 1 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">أم علي بالمكسرات والقشطة</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">60 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">ساخنة وغرقانة في الحليب واللبن.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(أم%20علي%20بالمكسرات%20والقشطة)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="menu-card bg-neutral-900/90 hover:bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-red-500/50 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h3 class="item-name text-lg font-bold text-neutral-100 group-hover:text-red-400 transition-colors">كنافة نابلسية بالجبنة</h3>
-                            <span class="item-price text-red-500 font-extrabold text-base whitespace-nowrap bg-red-950/40 px-2.5 py-1 rounded-md border border-red-900/30">70 ج.م</span>
-                        </div>
-                        <p class="item-desc text-xs md:text-sm text-neutral-400 leading-relaxed mb-4">مقرمشة من بره وسايحة وجبنتها تمط من جوه.</p>
-                    </div>
-                    <a href="https://wa.me/201022734368?text=السلام%20عليكم،%20حابب%20أطلب%20(كنافة%20نابلسية%20بالجبنة)%20من%20مطعم%20MIMO" 
-                       target="_blank" 
-                       class="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition-all duration-200 mt-auto">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب الآن واتساب</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-black border-t border-neutral-800 py-6 text-center text-xs text-neutral-500">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-red-500 text-sm">MIMO</span>
-                <span>• جميع الحقوق محفوظة © 2026</span>
-            </div>
-            <p>تم التصميم بأعلى معايير الجودة والسرعة 🚀</p>
-        </div>
-    </footer>
-
-    <!-- Interactive JavaScript Logic -->
-    <script>
-        function filterMenu() {
-            const input = document.getElementById('searchInput');
-            const filter = input.value.trim().toLowerCase();
-            const cards = document.getElementsByClassName('menu-card');
-            const categories = document.getElementsByClassName('menu-category');
-            const clearBtn = document.getElementById('clearSearch');
-            const searchStats = document.getElementById('searchStats');
-            const searchQueryText = document.getElementById('searchQueryText');
-            const resultsCount = document.getElementById('resultsCount');
-            const noResults = document.getElementById('noResults');
-
-            let visibleCardsCount = 0;
-
-            // Toggle clear button
-            if (filter.length > 0) {
-                clearBtn.classList.remove('hidden');
-                searchStats.classList.remove('hidden');
-                searchQueryText.textContent = input.value;
-            } else {
-                clearBtn.classList.add('hidden');
-                searchStats.classList.add('hidden');
-            }
-
-            // Loop through each card
-            for (let i = 0; i < cards.length; i++) {
-                const card = cards[i];
-                const name = card.querySelector('.item-name').textContent.toLowerCase();
-                const desc = card.querySelector('.item-desc').textContent.toLowerCase();
-
-                if (name.includes(filter) || desc.includes(filter)) {
-                    card.style.display = "flex";
-                    visibleCardsCount++;
-                } else {
-                    card.style.display = "none";
-                }
-            }
-
-            // Hide/Show section header if all cards inside it are hidden
-            for (let j = 0; j < categories.length; j++) {
-                const category = categories[j];
-                const visibleInCat = category.querySelectorAll('.menu-card[style*="display: flex"]');
-                
-                if (filter !== "" && visibleInCat.length === 0) {
-                    category.style.display = "none";
-                } else {
-                    category.style.display = "block";
-                }
-            }
-
-            // Update stats & show noResults message if empty
-            if (filter.length > 0) {
-                resultsCount.textContent = `(${visibleCardsCount} وجبة متبقية)`;
-                if (visibleCardsCount === 0) {
-                    noResults.classList.remove('hidden');
-                } else {
-                    noResults.classList.add('hidden');
-                }
-            } else {
-                noResults.classList.add('hidden');
-            }
-        }
-
-        function resetSearch() {
-            const input = document.getElementById('searchInput');
-            input.value = '';
-            filterMenu();
-            input.focus();
-        }
-    </script>
-
+</script>
 </body>
 </html>
